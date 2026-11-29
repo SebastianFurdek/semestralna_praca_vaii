@@ -9,6 +9,7 @@ class WorkoutListController {
         this.items.forEach((item, index) => {
             item.dataset.originalPosition = String(index);
         });
+
         this.search.addEventListener('input', () => this.update());
         this.sort.addEventListener('change', () => this.update());
         this.update();
