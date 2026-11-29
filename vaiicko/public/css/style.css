@@ -145,6 +145,55 @@ body {
   font-weight: 700;
 }
 
+.exercise-picker-controls,
+.list-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.exercise-picker-controls {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise-picker-controls p,
+.list-controls p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.list-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.list-controls input,
+.list-controls select,
+.exercise-picker-controls input {
+  min-height: 36px;
+  padding: 7px 9px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font: inherit;
+}
+
+.filter-empty {
+  padding: 14px 19px;
+  color: var(--color-text-secondary);
+}
+
+[data-workout-item][hidden],
+[data-exercise-option][hidden] {
+  display: none;
+}
+
 .exercise-checkbox {
   display: flex;
   align-items: center;
