@@ -16,12 +16,15 @@
 <div class="app">
     <header class="topbar">
         <a class="brand" href="<?= $link->url('home.index') ?>">LevelUP</a>
-        <button class="profile-button" type="button" aria-label="Používateľský profil">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
-            </svg>
-        </button>
+        <?php if ($user->isLoggedIn()) { ?>
+            <span><?= e($user->getName()) ?></span>
+            <form method="post" action="<?= $link->url('auth.logout') ?>">
+                <button class="button" type="submit">Odhlásiť sa</button>
+            </form>
+        <?php } else { ?>
+            <a class="button" href="<?= $link->url('auth.login') ?>">Prihlásiť sa</a>
+            <a class="button" href="<?= $link->url('auth.register') ?>">Registrácia</a>
+        <?php } ?>
     </header>
     <div class="layout">
         <aside class="sidebar">
@@ -37,6 +40,9 @@
                 <a class="navigation-link" href="<?= $link->url('home.index') ?>#workout-history">Workout History</a>
                 <a class="navigation-link" href="<?= $link->url('home.index') ?>#body-measurements">Body Measurements</a>
                 <a class="navigation-link settings-link" href="<?= $link->url('home.index') ?>#settings">Settings</a>
+                <?php if ($user->isLoggedIn() && $user->getIdentity()?->getRole() === 'admin') { ?>
+                    <a class="navigation-link" href="<?= $link->url('admin.index') ?>">Administrácia</a>
+                <?php } ?>
 
             </nav>
         </aside>

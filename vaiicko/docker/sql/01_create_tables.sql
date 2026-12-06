@@ -3,8 +3,11 @@ create table if not exists user(
     username varchar(50) not null unique,
     email varchar(100) not null unique,
     password_hash varchar(255) not null,
+    role varchar(20) not null default 'user',
     created_at timestamp default current_timestamp
 );
+
+alter table user add column if not exists role varchar(20) not null default 'user';
 
 create table if not exists exercise(
     id int primary key auto_increment,
@@ -32,5 +35,21 @@ create table if not exists workout_exercise(
     foreign key (exercise_id) references exercise(id) on delete cascade
 );
 
-insert ignore into user (id, username, email, password_hash)
-values (1, 'demo', 'demo@example.com', 'not-used');
+insert ignore into user (username, email, password_hash, role)
+values
+    ('demo', 'demo@example.com',
+     '$2y$10$M8CCxVlqMf/Liat1dxQt9uvFFNwXIjwLnlnzOuNkTPHu1S7GTAd/W', 'user'),
+    ('admin', 'admin@example.com',
+     '$2y$10$UX6W5r5LOkgb..iwJ/C6l.LvQ.ubhEwE/Z/Y9sgghapQEBCF78KVW', 'admin');
+
+update user
+set email = 'demo@example.com',
+    password_hash = '$2y$10$M8CCxVlqMf/Liat1dxQt9uvFFNwXIjwLnlnzOuNkTPHu1S7GTAd/W',
+    role = 'user'
+where username = 'demo';
+
+update user
+set email = 'admin@example.com',
+    password_hash = '$2y$10$UX6W5r5LOkgb..iwJ/C6l.LvQ.ubhEwE/Z/Y9sgghapQEBCF78KVW',
+    role = 'admin'
+where username = 'admin';

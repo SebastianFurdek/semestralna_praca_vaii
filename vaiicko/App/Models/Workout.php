@@ -14,7 +14,7 @@ class Workout extends Model
     protected static ?array $fillable = ['name', 'userId'];
 
     public ?int $id = null;
-    public int $userId = 1;
+    public int $userId = 0;
     public string $name = '';
     public ?string $createdAt = null;
 }

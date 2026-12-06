@@ -14,7 +14,7 @@ class Exercise extends Model
     protected static ?array $fillable = ['name', 'description', 'userId'];
 
     public ?int $id = null;
-    public int $userId = 1;
+    public int $userId = 0;
     public string $name = '';
     public ?string $description = null;
     public ?string $createdAt = null;

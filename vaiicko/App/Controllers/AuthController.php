@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Configuration;
+use App\Models\User;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
@@ -46,15 +47,53 @@ class AuthController extends BaseController
     public function login(Request $request): Response
     {
         $logged = null;
-        if ($request->hasValue('submit')) {
-            $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
+        if ($request->isPost()) {
+            $username = $request->post('username');
+            $password = $request->post('password');
+            $logged = is_string($username) && is_string($password)
+                && $this->app->getAuthenticator()->login($username, $password);
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                return $this->redirect($this->url("home.workouts"));
             }
         }
 
-        $message = $logged === false ? 'Bad username or password' : null;
+        $message = $logged === false ? 'Nesprávne používateľské meno alebo heslo.' : null;
         return $this->html(compact("message"));
+    }
+
+    public function register(Request $request): Response
+    {
+        $message = null;
+        if ($request->isPost()) {
+            $username = $request->post('username');
+            $email = $request->post('email');
+            $password = $request->post('password');
+            $passwordConfirmation = $request->post('password_confirmation');
+
+            if (!is_string($username) || !preg_match('/^[A-Za-z0-9_]{3,50}$/', $username)) {
+                $message = 'Používateľské meno musí mať 3 až 50 znakov (písmená, čísla alebo _).';
+            } elseif (!is_string($email) || strlen($email) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $message = 'Zadajte platnú e-mailovú adresu.';
+            } elseif (!is_string($password) || strlen($password) < 8) {
+                $message = 'Heslo musí mať aspoň 8 znakov.';
+            } elseif (!is_string($passwordConfirmation) || $password !== $passwordConfirmation) {
+                $message = 'Zadané heslá sa nezhodujú.';
+            } elseif (User::getCount('username = ? OR email = ?', [$username, $email]) > 0) {
+                $message = 'Používateľské meno alebo e-mail sa už používa.';
+            } else {
+                $user = new User();
+                $user->username = $username;
+                $user->email = $email;
+                $user->passwordHash = password_hash($password, PASSWORD_DEFAULT);
+                $user->role = 'user';
+                $user->save();
+
+                $this->app->getAuthenticator()->login($username, $password);
+                return $this->redirect($this->url('home.workouts'));
+            }
+        }
+
+        return $this->html(compact('message'));
     }
 
     /**

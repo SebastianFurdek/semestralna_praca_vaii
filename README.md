@@ -150,6 +150,16 @@ Predstavuje záznam telesných parametrov používateľa v konkrétnom čase.
 
 8. **Administrácia** – Je určená administrátorovi aplikácie. Umožňuje prezerať registrovaných používateľov, spravovať ich účty a v prípade potreby odstraňovať účty spolu s príslušnými údajmi.
 
+## Testovacie účty
+
+| Rola | Používateľské meno | Heslo |
+|---|---|---|
+| Registrovaný používateľ | `demo` | `DemoPass2026!` |
+| Administrátor | `admin` | `AdminPass2026!` |
+
+Používateľské účty sa vytvoria pri inicializácii databázy z SQL súborov v `vaiicko/docker/sql`. Noví používatelia sa
+registrujú cez formulár a získajú rolu bežného používateľa; rolu administrátora nie je možné zvoliť pri registrácii.
+
 ## Rozdelenie funkcionality
 
 ### Základné funkcie
