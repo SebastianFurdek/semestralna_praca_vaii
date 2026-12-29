@@ -1,6 +1,9 @@
   /* ========================================
      1. ZÁKLADNÉ NASTAVENIA
      ======================================== */
+@import url("pages/exercises.css");
+@import url("components/modal.css");
+@import url("components/buttons.css");
 
 * {
   box-sizing: border-box;
@@ -43,7 +46,7 @@ body {
   align-items: center;
   justify-content: space-between;
   background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid black;
 }
 
 .brand {
@@ -732,4 +735,10 @@ body {
   .activity-item time {
     font-size: 11px;
   }
+}
+.test-card {
+    min-height: 172px;
+    padding: 20px 19px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
 }

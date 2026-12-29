@@ -1,0 +1,85 @@
+@import url("../base/variables.css");
+
+.add-exercise-button {
+    border: 2px solid #24b4fb;
+    background-color: #24b4fb;
+    border-radius: 0.9em;
+    cursor: pointer;
+    padding: 0.8em 1.2em 0.8em 1em;
+    transition: all ease-in-out 0.2s;
+    font-size: 13px;
+}
+
+.add-exercise-button span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: 600;
+}
+
+.add-exercise-button:hover {
+    background-color: #0071e2;
+}
+
+/*MODAL BUTTONS*/
+.modal-button {
+    border: none;
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 5px;
+
+    border-radius: 12px;
+    color: #fff;
+    background: var(--color-primary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* CSS */
+.modal-button {
+    align-items: center;
+    appearance: button;
+    background-color: #0276FF;
+    border-radius: 8px;
+    border-style: none;
+    box-shadow: rgba(255, 255, 255, 0.26) 0 1px 2px inset;
+    box-sizing: border-box;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    font-family: "RM Neue",sans-serif;
+    font-size: 100%;
+    line-height: 1.15;
+    margin: 0;
+    padding: 10px 21px;
+    text-align: center;
+    text-transform: none;
+    transition: color .13s ease-in-out,background .13s ease-in-out,opacity .13s ease-in-out,box-shadow .13s ease-in-out;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+    .modal-button:active {
+        background-color: #006AE8;
+    }
+
+    .modal-button:hover {
+        background-color: #1C84FF;
+    }
+.modal-button.danger {
+    background-color: var(--color-danger);
+}
+
+
+
+
+
+

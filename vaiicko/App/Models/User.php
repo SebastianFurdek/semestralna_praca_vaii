@@ -8,12 +8,16 @@ class User extends Model
 {
     protected static ?string $tableName = 'user';
     protected static array $columnsMap = [
-        'password_hash' => 'passwordHash',
+        'first_name' => 'firstName',
+        'last_name' => 'lastName',
+        'password' => 'passwordHash',
         'created_at' => 'createdAt',
     ];
-    protected static ?array $fillable = ['username', 'email', 'passwordHash', 'role'];
+    protected static ?array $fillable = ['firstName', 'lastName', 'username', 'email', 'passwordHash'];
 
     public ?int $id = null;
+    public string $firstName = '';
+    public string $lastName = '';
     public string $username = '';
     public string $email = '';
     public string $passwordHash = '';

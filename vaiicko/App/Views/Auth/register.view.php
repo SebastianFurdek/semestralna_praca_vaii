@@ -16,13 +16,23 @@ $view->setLayout('auth');
                     <div class="text-center text-danger mb-3"><?= e($message ?? null) ?></div>
                     <form method="post" action="<?= $link->url('auth.register') ?>">
                         <div class="mb-3">
+                            <label for="first-name" class="form-label">Meno</label>
+                            <input name="first_name" type="text" id="first-name" class="form-control"
+                                   maxlength="50" autocomplete="given-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="last-name" class="form-label">Priezvisko</label>
+                            <input name="last_name" type="text" id="last-name" class="form-control"
+                                   maxlength="50" autocomplete="family-name" required>
+                        </div>
+                        <div class="mb-3">
                             <label for="username" class="form-label">Používateľské meno</label>
                             <input name="username" type="text" id="username" class="form-control"
                                    minlength="3" maxlength="50" pattern="[A-Za-z0-9_]{3,50}" required>
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">E-mail</label>
-                            <input name="email" type="email" id="email" class="form-control" maxlength="100" required>
+                            <input name="email" type="email" id="email" class="form-control" maxlength="50" required>
                         </div>
                         <div class="mb-3">
                             <label for="password" class="form-label">Heslo (aspoň 8 znakov)</label>

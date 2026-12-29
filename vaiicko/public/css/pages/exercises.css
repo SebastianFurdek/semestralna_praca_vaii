@@ -1,0 +1,179 @@
+:root {
+    --color-primary: #4f46e5;
+    --color-secondary: #facc15;
+    --color-primary-light: #e0e7ff;
+    --color-primary-dark: #3730a3;
+    --color-border: #e5e7eb;
+    --color-text-primary: #111827;
+    --color-text-secondary: #6b7280;
+    --color-background: #f9fafb;
+}
+
+
+.exercise-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.exercise-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-bottom: #3e3e3e 1px solid;
+    padding: 0 0 8px 0;
+}
+
+/* Hlavná kartička */
+.exercise-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 14px 18px;
+
+    background-color: #ffffff;
+    border: 1px solid #dce1e8;
+    border-radius: 16px;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.exercise-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+
+/* Informácie o cviku */
+.exercise-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exercise-info h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #263445;
+}
+
+.exercise-info p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+
+/* Pravá časť */
+.exercise-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.workout-tags {
+    display: flex;
+    gap: 6px;
+    margin-right: 8px;
+}
+
+
+/* Spoločné štýly štítkov */
+.tag {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* Kategórie */
+.exercise-tags {
+    display: flex;
+    gap: 6px;
+}
+
+.tag.muscle {
+    background-color: #e8f6ef;
+    color: #478b69;
+}
+
+.tag.equipment {
+    background-color: #f3f5f8;
+    color: #637083;
+}
+
+
+/* Tréningy */
+.tag.workout {
+    background-color: #f0f1ff;
+    color: #6568b5;
+}
+
+
+/* Akčné tlačidlá */
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    box-shadow: #6b7280 1px 0px 2px inset;
+    border: 1px solid #e0e4ea;
+    border-radius: 10px;
+
+    background-color: white;
+    color: #657184;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #efe9e7;
+    color: #303d50;
+}
+
+.action-btn.delete:hover {
+    background-color: #fff0f0;
+    color: #dc4545;
+    border-color: #f5caca;
+}
+
+@media (max-width: 650px) {
+    .exercise-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .exercise-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .workout-tags {
+        flex-wrap: wrap;
+        margin-right: auto;
+    }
+}

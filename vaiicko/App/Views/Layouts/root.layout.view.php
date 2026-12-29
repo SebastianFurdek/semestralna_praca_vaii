@@ -10,7 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LevelUP</title>
     <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
+
     <script src="<?= $link->asset('js/script.js') ?>" defer></script>
+    <script src="<?= $link->asset('js/modal.js') ?>" defer></script>
 </head>
 <body>
 <div class="app">
@@ -29,20 +31,7 @@
     <div class="layout">
         <aside class="sidebar">
             <nav class="navigation" aria-label="Hlavná navigácia">
-                <a class="navigation-link <?= $link->url('home.index') === ($_SERVER['REQUEST_URI'] ?? '') ? 'active' : '' ?>"
-                   href="<?= $link->url('home.index') ?>">Dashboard</a>
-                <a class="navigation-link <?= $link->url('home.exercises') === ($_SERVER['REQUEST_URI'] ?? '') ? 'active' : '' ?>"
-                   href="<?= $link->url('home.exercises') ?>">Exercises</a>
-                <a class="navigation-link <?= $link->url('home.trainingPlans') === ($_SERVER['REQUEST_URI'] ?? '') ? 'active' : '' ?>"
-                   href="<?= $link->url('home.trainingPlans') ?>">Training Plans</a>
-                <a class="navigation-link <?= $link->url('home.workouts') === ($_SERVER['REQUEST_URI'] ?? '') ? 'active' : '' ?>"
-                   href="<?= $link->url('home.workouts') ?>">Workouts</a>
-                <a class="navigation-link" href="<?= $link->url('home.index') ?>#workout-history">Workout History</a>
-                <a class="navigation-link" href="<?= $link->url('home.index') ?>#body-measurements">Body Measurements</a>
-                <a class="navigation-link settings-link" href="<?= $link->url('home.index') ?>#settings">Settings</a>
-                <?php if ($user->isLoggedIn() && $user->getIdentity()?->getRole() === 'admin') { ?>
-                    <a class="navigation-link" href="<?= $link->url('admin.index') ?>">Administrácia</a>
-                <?php } ?>
+                <a class ="navigation-link" href="<?= $link->url('exercise.index') ?>">Exercises</a>
 
             </nav>
         </aside>
