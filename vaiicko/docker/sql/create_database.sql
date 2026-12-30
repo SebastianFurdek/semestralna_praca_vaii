@@ -16,3 +16,22 @@ create table exercise(
      user_id integer not null,
      foreign key (user_id) references user(id) on delete cascade
 );
+
+create table workout(
+     id integer auto_increment primary key,
+     user_id integer not null,
+     name varchar(100) not null,
+     description varchar(500) null,
+     foreign key (user_id) references user(id) on delete cascade
+);
+
+create table workout_exercise(
+     id integer AUTO_INCREMENT PRIMARY KEY,
+     exercise_id integer not null,
+     workout_id integer not null,
+     series integer not null,
+     repetition integer not null,
+     weight DECIMAL(6, 2) not null,
+     foreign key(exercise_id) references exercise(id),
+     foreign key(workout_id) references  workout(id)
+);

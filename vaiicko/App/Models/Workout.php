@@ -9,12 +9,11 @@ class Workout extends Model
     protected static ?string $tableName = 'workout';
     protected static array $columnsMap = [
         'user_id' => 'userId',
-        'created_at' => 'createdAt',
     ];
-    protected static ?array $fillable = ['name', 'userId'];
+    protected static ?array $fillable = ['name', 'description'];
 
     public ?int $id = null;
     public int $userId = 0;
     public string $name = '';
-    public ?string $createdAt = null;
+    public ?string $description = null;
 }

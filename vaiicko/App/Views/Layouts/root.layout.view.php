@@ -32,6 +32,8 @@
         <aside class="sidebar">
             <nav class="navigation" aria-label="Hlavná navigácia">
                 <a class ="navigation-link" href="<?= $link->url('exercise.index') ?>">Exercises</a>
+                <a class ="navigation-link" href="<?= $link->url('workout.index') ?>">Workouts</a>
+                <a class ="navigation-link" href="<?= $link->url('workoutExercise.index') ?>">Workouts</a>
 
             </nav>
         </aside>
