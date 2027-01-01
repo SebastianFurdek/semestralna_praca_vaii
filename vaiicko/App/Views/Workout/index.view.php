@@ -31,6 +31,9 @@
                 <?php endif; ?>
             </div>
             <div class="exercise-actions">
+                <button class="action-btn" type="button" title="Priradiť cvičenie" data-modal-open="assignExerciseModal"-<?= e((string)$workout->id) ?>">
+                    ⊕
+                </button>
                 <button class="action-btn" type="button" title="Informácie" data-modal-open="workoutDetail-<?= e((string)$workout->id) ?>">
                     ⓘ
                 </button>
@@ -54,29 +57,5 @@
         <?php require __DIR__ . '/modals/_modal_read_workout.php'; ?>
         <?php require __DIR__ . '/modals/_modal_asign_exercise.php'; ?>
     <?php endforeach; ?>
-
-    <?php foreach ($exercises as $exercise): ?>
-
-        <div class="exercise-card">
-            <div class="exercise-info">
-                <h3><?= e($exercise->name) ?></h3>
-                <?php if ($exercise->description !== null && $exercise->description !== ''): ?>
-                    <p><?= e($exercise->description) ?></p>
-                <?php endif; ?>
-            </div>
-        </div>
-
-    <?php endforeach; ?>
-
-    <?php foreach ($workoutExercises as $workoutExercise): ?>
-        <div class="exercise-card">
-            <div class="exercise-info">
-                <p>Série: <?= e((string)$workoutExercise->series) ?></p>
-                <p>Opakovania: <?= e((string)$workoutExercise->repetitions) ?></p>
-                <p>Váha: <?= e((string)$workoutExercise->weight) ?> kg</p>
-            </div>
-        </div>
-    <?php endforeach; ?>
-
 </div>
 <?php require __DIR__ . '/modals/_modal_create_workout.php'; ?>

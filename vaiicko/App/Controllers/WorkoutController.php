@@ -137,25 +137,202 @@ class WorkoutController extends BaseController
 
     }
 
-    /*
-     * TODO: Implementuj metodu assign_exercise ktora priradi jednotlive cviky k danemu treningu
-     * TODO: Metoda by mala prijat pole poli kde vnutorne pole obsahuje id cviku, pocet serii, pocet opakovani a hmotnost
-     * TODO: Metoda by mala ulozit tieto informacie do tabulky workout_exercise
-     * TODO: Zisti ako sa posiela pole poli z formulara do PHP a ako sa tieto informacie ulozia do databazy
-     * */
-    public function assign_exercise(Request $request): Response {
-        if(!$request->isPost()) {
+    public function assign_exercise(Request $request): Response
+    {
+        if (!$request->isPost()) {
             throw new HttpException(405);
         }
-        $workout_exercise = new WorkoutExercise();
-        $workout_exercise->setFromRequest($request, ['workout_id', 'exercise_id']);
-        $workout_exercise->exercise_name = Exercise::getOne((int)$workout_exercise->exercise_id)?->name ?? '';
-        $workout_exercise->workout_name = Exercise::getOne((int)$workout_exercise->workout_id)?->name ?? '';
-        $workout_exercise->series = $request->post('series') ?? 0;
-        $workout_exercise->repetitions = $request->post('repetitions') ?? 0;
-        $workout_exercise->weight = $request->post('weight') ?? 0;
-        $workout_exercise->save();
+
+        //najskor skontroluj ci workout patri uzivatelovi a ci cviky patri uzivatelovi
+        $workout_id = $request->post('workout_id');
+        $this->getOwnedWorkout($workout_id);
+
+        $this->sync_workout_exercises_v2($this->validate_owned_exercises($this->validate_exercises($request)), (int)$workout_id);
 
         return $this->redirect($this->url('workout.index'));
     }
+
+    private function validate_exercises(Request $request): array
+    {
+        // Ak nebol odoslaný žiadny cvik, použijeme prázdne pole.
+        $exercisesData = $request->post('exercises') ?? [];
+
+        // Kontrolujeme iba to, či ide o pole.
+        if (!is_array($exercisesData)) {
+            throw new HttpException(400, 'Neplatné údaje o cvičeniach.');
+        }
+
+        foreach ($exercisesData as $exerciseData) {
+
+            if (!is_array($exerciseData)) {
+                throw new HttpException(400, 'Neplatné údaje o cvičení.');
+            }
+
+            if (!isset(
+                $exerciseData['exercise_id'],
+                $exerciseData['series'],
+                $exerciseData['repetitions'],
+                $exerciseData['weight']
+            )) {
+                throw new HttpException(400, 'Chýbajú povinné údaje o cvičení.');
+            }
+
+            if (
+                !is_numeric($exerciseData['exercise_id']) ||
+                !is_numeric($exerciseData['series']) ||
+                !is_numeric($exerciseData['repetitions']) ||
+                !is_numeric($exerciseData['weight'])
+            ) {
+                throw new HttpException(400, 'Neplatné hodnoty cvičenia.');
+            }
+
+            if (
+                (int)$exerciseData['exercise_id'] < 1 ||
+                (int)$exerciseData['series'] < 1 ||
+                (int)$exerciseData['repetitions'] < 1 ||
+                (float)$exerciseData['weight'] < 0
+            ) {
+                throw new HttpException(400, 'Hodnoty cvičenia sú mimo povoleného rozsahu.');
+            }
+        }
+
+        return $exercisesData;
+    }
+
+    private function validate_owned_exercises(array $exercisesData): array
+    {
+        foreach ($exercisesData as $exerciseData) {
+            $exercise = Exercise::getOne((int)$exerciseData['exercise_id']);
+            if ($exercise === null || $exercise->userId !== (int)$this->user->getId()) {
+                throw new HttpException(404, 'Cvičenie neexistuje alebo ho nemáte oprávnenie priradiť.');
+            }
+        }
+
+        return $exercisesData;
+    }
+
+
+    /*
+     * TODO: Implement a method to synchronize the exercises assigned to a workout. This method should handle adding new exercises, updating existing ones, and removing any exercises that are no longer assigned to the workout. It should ensure that the data integrity is maintained and that only valid exercises are associated with the workout.
+     */
+    private function sync_workout_exercises(array $exercisesData, int $workout_id): void
+    {
+        foreach ($exercisesData as $exerciseData) {
+            //ak cvicenie uz existuje len ho aktualizuj
+            $existing_exercise = WorkoutExercise::getAll(
+                'exercise_id = ? AND workout_id = ?',
+                [$exerciseData['exercise_id'], $workout_id],
+                null,
+                1
+            )[0] ?? null;
+            if ($existing_exercise === null) {
+                $newExercise = new WorkoutExercise();
+                $newExercise->workoutId = $workout_id;
+                $newExercise->exerciseId = $exerciseData['exercise_id'];
+                $newExercise->series = $exerciseData['series'];
+                $newExercise->repetitions = $exerciseData['repetitions'];
+                $newExercise->weight = $exerciseData['weight'];
+                $newExercise->workout_name = WorkoutExercise::executeRawSQL(
+                    'SELECT name FROM workout WHERE id = ?',
+                    [$workout_id]
+                )[0]['name'] ?? '';
+                $newExercise->exercise_name = WorkoutExercise::executeRawSQL(
+                    'SELECT name FROM exercise WHERE id = ?',
+                    [$exerciseData['exercise_id']]
+                )[0]['name'] ?? '';
+                $newExercise->save();
+            } else {
+                $existing_exercise->series = $exerciseData['series'];
+                $existing_exercise->repetitions = $exerciseData['repetitions'];
+                $existing_exercise->weight = $exerciseData['weight'];
+                $existing_exercise->save();
+            }
+        }
+    }
+
+    private function sync_workout_exercises_v2(array $exercisesData, int $workout_id): void
+    {
+        /*
+         * Ak cvičenie už existuje, aktualizuj jeho údaje. Ak neexistuje, vytvor nové cvičenie. Ak existujú cvičenia, ktoré nie sú v zozname, odstráň ich.
+         * Tento prístup zabezpečí, že zoznam cvičení priradených k tréningu bude vždy aktuálny a zodpovedá tomu, čo používateľ zadal
+         */
+        $allExistingExercises = WorkoutExercise::getAll(
+            'workout_id = ?',
+            [$workout_id]
+        );
+
+        //postupne prechadzame všetky cvičenia, ktoré boli odoslané z formulára
+        if ($allExistingExercises === null) {
+            //INSERT
+            foreach ($exercisesData as $exerciseData) {
+                //niesu zaradene ziadne cvicenia tak vytvor nove cvicenia
+                $newExercise = new WorkoutExercise();
+                $newExercise->workoutId = $workout_id;
+                $newExercise->exerciseId = $exerciseData['exercise_id'];
+                $newExercise->series = $exerciseData['series'];
+                $newExercise->repetitions = $exerciseData['repetitions'];
+                $newExercise->weight = $exerciseData['weight'];
+                $newExercise->workout_name = WorkoutExercise::executeRawSQL(
+                    'SELECT name FROM workout WHERE id = ?',
+                    [$workout_id]
+                )[0]['name'] ?? '';
+                $newExercise->exercise_name = WorkoutExercise::executeRawSQL(
+                    'SELECT name FROM exercise WHERE id = ?',
+                    [$exerciseData['exercise_id']]
+                )[0]['name'] ?? '';
+                $newExercise->save();
+            }
+        } elseif ($allExistingExercises !== null) {
+            //ak sa cvicenia nachadzaju v databaze aj vo formulari tak ich len aktualizuj
+            foreach ($exercisesData as $exerciseData) {
+                $existing_exercise = WorkoutExercise::getAll(
+                    'exercise_id = ? AND workout_id = ?',
+                    [$exerciseData['exercise_id'], $workout_id],
+                    null,
+                    1
+                )[0] ?? null;
+
+                if ($existing_exercise !== null) {
+                    //UPDATE
+                    $existing_exercise->series = $exerciseData['series'];
+                    $existing_exercise->repetitions = $exerciseData['repetitions'];
+                    $existing_exercise->weight = $exerciseData['weight'];
+                    $existing_exercise->save();
+                } else {
+                    //INSERT
+                    $newExercise = new WorkoutExercise();
+                    $newExercise->workoutId = $workout_id;
+                    $newExercise->exerciseId = $exerciseData['exercise_id'];
+                    $newExercise->series = $exerciseData['series'];
+                    $newExercise->repetitions = $exerciseData['repetitions'];
+                    $newExercise->weight = $exerciseData['weight'];
+                    $newExercise->workout_name = WorkoutExercise::executeRawSQL(
+                        'SELECT name FROM workout WHERE id = ?',
+                        [$workout_id]
+                    )[0]['name'] ?? '';
+                    $newExercise->exercise_name = WorkoutExercise::executeRawSQL(
+                        'SELECT name FROM exercise WHERE id = ?',
+                        [$exerciseData['exercise_id']]
+                    )[0]['name'] ?? '';
+                    $newExercise->save();
+                }
+            }
+
+            //ak sa cvicenia nachadzaju v databaze ale nie vo formulari tak ich odstran
+            foreach ($allExistingExercises as $existingExercise) {
+                $found = false;
+                foreach ($exercisesData as $exerciseData) {
+                    if ($existingExercise->exerciseId === (int)$exerciseData['exercise_id']) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if (!$found) {
+                    $existingExercise->delete();
+                }
+            }
+
+        }
+    }
 }
+

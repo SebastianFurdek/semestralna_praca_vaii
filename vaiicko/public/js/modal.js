@@ -36,3 +36,22 @@ document.querySelectorAll("dialog").forEach((modal) => {
         }
     });
 });
+
+
+document.querySelectorAll('.exercise-checkbox').forEach(checkbox => {
+
+    checkbox.addEventListener('change', function () {
+
+        const exerciseItem = this.closest('.exercise-item');
+
+        const inputs = exerciseItem.querySelectorAll(
+            '.exercise-parameters input'
+        );
+
+        inputs.forEach(input => {
+            input.disabled = !this.checked;
+        });
+
+    });
+
+});

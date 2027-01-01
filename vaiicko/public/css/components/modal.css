@@ -69,3 +69,128 @@
     padding: 16px 20px;
     border-top: 1px solid #e5e7eb;
 }
+
+/* ASSIGN EXERCISES */
+#assignExerciseModal .exercise-item {
+    margin-bottom: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#assignExerciseModal .exercise-item:has(.exercise-checkbox:checked) {
+    background: #f5f7ff;
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+}
+
+#assignExerciseModal .exercise-item > label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#assignExerciseModal .exercise-checkbox {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+#assignExerciseModal .exercise-checkbox:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.25);
+    outline-offset: 2px;
+}
+
+#assignExerciseModal .exercise-parameters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "series-label repetitions-label weight-label"
+        "series-input repetitions-input weight-input";
+    gap: 7px 12px;
+    margin-top: 15px;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="hidden"] {
+    display: none;
+}
+
+#assignExerciseModal .exercise-parameters > label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#assignExerciseModal .exercise-parameters > label:nth-of-type(1) {
+    grid-area: series-label;
+}
+
+#assignExerciseModal .exercise-parameters > label:nth-of-type(2) {
+    grid-area: repetitions-label;
+}
+
+#assignExerciseModal .exercise-parameters > label:nth-of-type(3) {
+    grid-area: weight-label;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"]:nth-of-type(2) {
+    grid-area: series-input;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"]:nth-of-type(3) {
+    grid-area: repetitions-input;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"]:nth-of-type(4) {
+    grid-area: weight-input;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"]:focus {
+    border-color: #6366f1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+
+#assignExerciseModal .exercise-parameters > input[type="number"]:disabled {
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+    #assignExerciseModal .exercise-parameters {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "series-label"
+            "series-input"
+            "repetitions-label"
+            "repetitions-input"
+            "weight-label"
+            "weight-input";
+        gap: 6px;
+    }
+}
